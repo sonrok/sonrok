@@ -1,0 +1,157 @@
+{
+  "dataset": "data/ds3_meridian_us_wires_ach.csv",
+  "description": "Meridian Trust Bank (US) - incoming and outgoing domestic (ACH/Fedwire/RTP) and cross-border SWIFT payments",
+  "file_format": {
+    "sep": ","
+  },
+  "rows": 10080,
+  "unique_transactions": 10000,
+  "columns": [
+    {
+      "source_column": "Txn ID",
+      "canonical_field": "transaction_id"
+    },
+    {
+      "source_column": "UETR",
+      "canonical_field": "end_to_end_id"
+    },
+    {
+      "source_column": "Entry Timestamp (UTC)",
+      "canonical_field": "created_at"
+    },
+    {
+      "source_column": "Posting Date",
+      "canonical_field": "booking_date",
+      "note": "DD-MON-YYYY"
+    },
+    {
+      "source_column": "Value Dt",
+      "canonical_field": "value_date",
+      "note": "YYYYMMDD"
+    },
+    {
+      "source_column": "Dr/Cr",
+      "canonical_field": "direction",
+      "note": "D = outgoing (bank customer is the ordering party), C = incoming (bank customer is the beneficiary)"
+    },
+    {
+      "source_column": "Txn Amount",
+      "canonical_field": "amount",
+      "note": "Thousands separators; JPY without decimals"
+    },
+    {
+      "source_column": "Txn Ccy",
+      "canonical_field": "currency"
+    },
+    {
+      "source_column": "Exch Rate",
+      "canonical_field": "fx_rate",
+      "note": "USD per 1 unit of Txn Ccy"
+    },
+    {
+      "source_column": "USD Equiv",
+      "canonical_field": "amount_base_ccy"
+    },
+    {
+      "source_column": "Fee Amt",
+      "canonical_field": "fee_amount"
+    },
+    {
+      "source_column": "CIF",
+      "canonical_field": "customer_id",
+      "note": "Bank customer; is the debtor on D rows and the creditor on C rows"
+    },
+    {
+      "source_column": "Ordering Customer",
+      "canonical_field": "debtor_name"
+    },
+    {
+      "source_column": "Ordering Acct",
+      "canonical_field": "debtor_account"
+    },
+    {
+      "source_column": "Ordering Inst BIC",
+      "canonical_field": "debtor_bank_bic"
+    },
+    {
+      "source_column": "Ordering Inst ABA",
+      "canonical_field": "debtor_bank_code",
+      "note": "US ABA routing number, only for US banks"
+    },
+    {
+      "source_column": "Orig Ctry",
+      "canonical_field": "debtor_country"
+    },
+    {
+      "source_column": "Beneficiary",
+      "canonical_field": "creditor_name"
+    },
+    {
+      "source_column": "Bene Acct / IBAN",
+      "canonical_field": "creditor_account",
+      "note": "IBAN for IBAN countries, local account number elsewhere"
+    },
+    {
+      "source_column": "Bene Bank BIC",
+      "canonical_field": "creditor_bank_bic"
+    },
+    {
+      "source_column": "Bene Bank ABA",
+      "canonical_field": "creditor_bank_code",
+      "note": "US ABA routing number, only for US banks"
+    },
+    {
+      "source_column": "Bene Ctry",
+      "canonical_field": "creditor_country"
+    },
+    {
+      "source_column": "Rail",
+      "canonical_field": "payment_scheme"
+    },
+    {
+      "source_column": "Details of Payment",
+      "canonical_field": "remittance_info"
+    },
+    {
+      "source_column": "Purpose Of Pmt",
+      "canonical_field": "purpose_code"
+    },
+    {
+      "source_column": "Charges",
+      "canonical_field": "charge_bearer",
+      "note": "SWIFT field 71A (SHA/OUR/BEN); empty for domestic rails"
+    },
+    {
+      "source_column": "Txn Status",
+      "canonical_field": "status"
+    },
+    {
+      "source_column": "Return/Reject Reason",
+      "canonical_field": "status_reason"
+    },
+    {
+      "source_column": "Source Channel",
+      "canonical_field": "channel"
+    },
+    {
+      "source_column": "Branch Code",
+      "canonical_field": null,
+      "note": "Booking branch - not a payment attribute"
+    },
+    {
+      "source_column": "Ops User",
+      "canonical_field": null,
+      "note": "Operator id - not a payment attribute"
+    },
+    {
+      "source_column": "Batch #",
+      "canonical_field": null,
+      "note": "Processing batch - not a payment attribute"
+    }
+  ],
+  "canonical_fields_not_present": [
+    "message_id",
+    "balance_after",
+    "confirmation_of_payee"
+  ]
+}

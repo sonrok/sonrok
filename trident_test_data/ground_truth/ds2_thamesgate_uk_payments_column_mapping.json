@@ -1,0 +1,127 @@
+{
+  "dataset": "data/ds2_thamesgate_uk_payments.csv",
+  "description": "Thamesgate Bank plc (UK) - outgoing Faster Payments / BACS / CHAPS / internal transfers",
+  "file_format": {
+    "sep": ","
+  },
+  "rows": 10090,
+  "unique_transactions": 10000,
+  "columns": [
+    {
+      "source_column": "payment_id",
+      "canonical_field": "transaction_id"
+    },
+    {
+      "source_column": "created_date",
+      "canonical_field": "created_at",
+      "note": "Date part of created_at (DD/MM/YYYY)"
+    },
+    {
+      "source_column": "created_time",
+      "canonical_field": "created_at",
+      "note": "Time part of created_at"
+    },
+    {
+      "source_column": "customer_number",
+      "canonical_field": "customer_id"
+    },
+    {
+      "source_column": "payer_name",
+      "canonical_field": "debtor_name"
+    },
+    {
+      "source_column": "payer_sort_code",
+      "canonical_field": "debtor_bank_code",
+      "note": "UK sort code, mostly NN-NN-NN"
+    },
+    {
+      "source_column": "payer_account_number",
+      "canonical_field": "debtor_account",
+      "note": "8-digit UK account number"
+    },
+    {
+      "source_column": "payee_name",
+      "canonical_field": "creditor_name"
+    },
+    {
+      "source_column": "payee_sort_code",
+      "canonical_field": "creditor_bank_code"
+    },
+    {
+      "source_column": "payee_account_number",
+      "canonical_field": "creditor_account"
+    },
+    {
+      "source_column": "amount",
+      "canonical_field": "amount"
+    },
+    {
+      "source_column": "currency",
+      "canonical_field": "currency"
+    },
+    {
+      "source_column": "payment_type",
+      "canonical_field": "payment_scheme"
+    },
+    {
+      "source_column": "payment_reference",
+      "canonical_field": "remittance_info",
+      "note": "Upper-cased, truncated to 18 chars (FPS/BACS scheme limit)"
+    },
+    {
+      "source_column": "cop_check",
+      "canonical_field": "confirmation_of_payee"
+    },
+    {
+      "source_column": "channel",
+      "canonical_field": "channel"
+    },
+    {
+      "source_column": "payment_status",
+      "canonical_field": "status"
+    },
+    {
+      "source_column": "failure_reason",
+      "canonical_field": "status_reason"
+    },
+    {
+      "source_column": "settlement_date",
+      "canonical_field": "value_date"
+    },
+    {
+      "source_column": "fee",
+      "canonical_field": "fee_amount"
+    },
+    {
+      "source_column": "balance_after_payment",
+      "canonical_field": "balance_after"
+    },
+    {
+      "source_column": "end_to_end_ref",
+      "canonical_field": "end_to_end_id"
+    },
+    {
+      "source_column": "device_id",
+      "canonical_field": null,
+      "note": "Device fingerprint - not a payment attribute"
+    },
+    {
+      "source_column": "source_file",
+      "canonical_field": null,
+      "note": "ETL lineage - not a payment attribute"
+    }
+  ],
+  "canonical_fields_not_present": [
+    "message_id",
+    "booking_date",
+    "direction",
+    "fx_rate",
+    "amount_base_ccy",
+    "debtor_bank_bic",
+    "debtor_country",
+    "creditor_bank_bic",
+    "creditor_country",
+    "purpose_code",
+    "charge_bearer"
+  ]
+}

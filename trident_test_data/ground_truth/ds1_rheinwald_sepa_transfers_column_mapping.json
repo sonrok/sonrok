@@ -1,0 +1,136 @@
+{
+  "dataset": "data/ds1_rheinwald_sepa_transfers.csv",
+  "description": "Rheinwald Bank AG (DE) - outgoing SEPA credit transfers; ISO 20022 abbreviated + German column names",
+  "file_format": {
+    "sep": ";",
+    "encoding": "utf-8-sig"
+  },
+  "rows": 10090,
+  "unique_transactions": 10000,
+  "columns": [
+    {
+      "source_column": "MsgId",
+      "canonical_field": "message_id"
+    },
+    {
+      "source_column": "TxId",
+      "canonical_field": "transaction_id"
+    },
+    {
+      "source_column": "EndToEndId",
+      "canonical_field": "end_to_end_id"
+    },
+    {
+      "source_column": "CreDtTm",
+      "canonical_field": "created_at"
+    },
+    {
+      "source_column": "Buchungsdatum",
+      "canonical_field": "booking_date"
+    },
+    {
+      "source_column": "Valuta",
+      "canonical_field": "value_date"
+    },
+    {
+      "source_column": "Betrag",
+      "canonical_field": "amount",
+      "note": "Decimal comma (German locale)"
+    },
+    {
+      "source_column": "Whrg",
+      "canonical_field": "currency"
+    },
+    {
+      "source_column": "DbtrNm",
+      "canonical_field": "debtor_name"
+    },
+    {
+      "source_column": "DbtrAcct",
+      "canonical_field": "debtor_account",
+      "note": "IBAN"
+    },
+    {
+      "source_column": "DbtrAgt",
+      "canonical_field": "debtor_bank_bic"
+    },
+    {
+      "source_column": "CdtrNm",
+      "canonical_field": "creditor_name"
+    },
+    {
+      "source_column": "CdtrAcct",
+      "canonical_field": "creditor_account",
+      "note": "IBAN"
+    },
+    {
+      "source_column": "CdtrAgt",
+      "canonical_field": "creditor_bank_bic"
+    },
+    {
+      "source_column": "CdtrCtry",
+      "canonical_field": "creditor_country"
+    },
+    {
+      "source_column": "PmtTpInf",
+      "canonical_field": "payment_scheme",
+      "note": "SCT = SEPA Credit Transfer, SCT_INST = SEPA Instant, INTERNAL = on-us book transfer"
+    },
+    {
+      "source_column": "Purp",
+      "canonical_field": "purpose_code"
+    },
+    {
+      "source_column": "RmtInf",
+      "canonical_field": "remittance_info"
+    },
+    {
+      "source_column": "ChrgBr",
+      "canonical_field": "charge_bearer"
+    },
+    {
+      "source_column": "Entgelt",
+      "canonical_field": "fee_amount"
+    },
+    {
+      "source_column": "TxSts",
+      "canonical_field": "status",
+      "note": "Native values SETTLED/PENDING/REJECTED/RETURNED/CANCELLED, some ISO codes (ACSC, RJCT ...)"
+    },
+    {
+      "source_column": "StsRsn",
+      "canonical_field": "status_reason"
+    },
+    {
+      "source_column": "Kanal",
+      "canonical_field": "channel"
+    },
+    {
+      "source_column": "KdNr",
+      "canonical_field": "customer_id"
+    },
+    {
+      "source_column": "CdtDbtInd",
+      "canonical_field": "direction"
+    },
+    {
+      "source_column": "Mandant",
+      "canonical_field": null,
+      "note": "Constant tenant id - not a payment attribute"
+    },
+    {
+      "source_column": "ExportLauf",
+      "canonical_field": null,
+      "note": "Export run id - not a payment attribute"
+    }
+  ],
+  "canonical_fields_not_present": [
+    "fx_rate",
+    "amount_base_ccy",
+    "debtor_bank_code",
+    "debtor_country",
+    "creditor_bank_code",
+    "balance_after",
+    "confirmation_of_payee"
+  ]
+}
