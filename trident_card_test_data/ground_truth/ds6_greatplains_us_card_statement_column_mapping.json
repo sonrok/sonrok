@@ -1,0 +1,203 @@
+{
+  "dataset": "data/ds6_greatplains_us_card_statement.csv",
+  "description": "Great Plains Card Bank (US credit-card issuer) - six months of posted statement lines: purchases, returns, cash advances, payments, interest, fees, disputes and fraud claims",
+  "file_format": {
+    "sep": ","
+  },
+  "rows": 10797,
+  "unique_records": 10726,
+  "columns": [
+    {
+      "source_column": "Txn Ref ID",
+      "canonical_field": "transaction_id"
+    },
+    {
+      "source_column": "Trans. Date",
+      "canonical_field": "transaction_local_datetime",
+      "note": "Merchant-local transaction date MM/DD/YYYY"
+    },
+    {
+      "source_column": "Post Date",
+      "canonical_field": "posting_date",
+      "note": "MM/DD/YYYY"
+    },
+    {
+      "source_column": "Description",
+      "canonical_field": "merchant_name_location",
+      "note": "Statement descriptor (name + store + city + state/country)"
+    },
+    {
+      "source_column": "Merchant",
+      "canonical_field": "merchant_name",
+      "note": "Enriched clean merchant name; blank for payments, fees, interest"
+    },
+    {
+      "source_column": "Category",
+      "canonical_field": "merchant_category"
+    },
+    {
+      "source_column": "MCC",
+      "canonical_field": "mcc"
+    },
+    {
+      "source_column": "Merchant City",
+      "canonical_field": "merchant_city"
+    },
+    {
+      "source_column": "Merchant State",
+      "canonical_field": "merchant_state"
+    },
+    {
+      "source_column": "Merchant ZIP",
+      "canonical_field": "merchant_postcode"
+    },
+    {
+      "source_column": "Merchant Country",
+      "canonical_field": "merchant_country"
+    },
+    {
+      "source_column": "Type",
+      "canonical_field": "transaction_type"
+    },
+    {
+      "source_column": "Amount",
+      "canonical_field": "billing_amount",
+      "note": "USD billed amount: debits positive, payments/returns negative"
+    },
+    {
+      "source_column": "Orig. Amount",
+      "canonical_field": "amount",
+      "note": "Only for foreign-currency transactions (structural blank otherwise)"
+    },
+    {
+      "source_column": "Orig. Currency",
+      "canonical_field": "currency"
+    },
+    {
+      "source_column": "FX Rate",
+      "canonical_field": "fx_rate"
+    },
+    {
+      "source_column": "Foreign Txn Fee",
+      "canonical_field": "cardholder_fee"
+    },
+    {
+      "source_column": "Card Number",
+      "canonical_field": "card_pan_masked"
+    },
+    {
+      "source_column": "Cardholder",
+      "canonical_field": "cardholder_name"
+    },
+    {
+      "source_column": "Account #",
+      "canonical_field": "account_id",
+      "note": "Masked, last 4 digits of the account number"
+    },
+    {
+      "source_column": "Member Number",
+      "canonical_field": "customer_id"
+    },
+    {
+      "source_column": "Network",
+      "canonical_field": "card_scheme"
+    },
+    {
+      "source_column": "Product",
+      "canonical_field": "card_product"
+    },
+    {
+      "source_column": "Entry Method",
+      "canonical_field": "pos_entry_mode"
+    },
+    {
+      "source_column": "Card Present",
+      "canonical_field": "card_present"
+    },
+    {
+      "source_column": "Digital Wallet",
+      "canonical_field": "wallet_type"
+    },
+    {
+      "source_column": "Recurring",
+      "canonical_field": "recurring_indicator"
+    },
+    {
+      "source_column": "Auth Code",
+      "canonical_field": "auth_code"
+    },
+    {
+      "source_column": "Reference #",
+      "canonical_field": "arn",
+      "note": "23-digit ARN with Luhn check digit"
+    },
+    {
+      "source_column": "Available Credit",
+      "canonical_field": "available_balance"
+    },
+    {
+      "source_column": "Dispute Status",
+      "canonical_field": "chargeback_flag",
+      "note": "Cardholder dispute (chargeback) status: blank/Open/Won/Lost"
+    },
+    {
+      "source_column": "Dispute Reason",
+      "canonical_field": "chargeback_reason"
+    },
+    {
+      "source_column": "Fraud Claim",
+      "canonical_field": "fraud_flag"
+    },
+    {
+      "source_column": "Statement Period",
+      "canonical_field": null,
+      "note": "Billing cycle - not a payment attribute"
+    },
+    {
+      "source_column": "Rewards Pts",
+      "canonical_field": null,
+      "note": "Loyalty - not a payment attribute"
+    }
+  ],
+  "canonical_fields_not_present": [
+    "original_transaction_id",
+    "message_type",
+    "transaction_timestamp",
+    "billing_currency",
+    "settlement_amount",
+    "settlement_currency",
+    "interchange_fee",
+    "scheme_fee",
+    "acquirer_fee",
+    "net_settlement_amount",
+    "tip_amount",
+    "cashback_amount",
+    "card_bin",
+    "card_last4",
+    "card_expiry",
+    "card_type",
+    "issuer_country",
+    "merchant_id",
+    "terminal_id",
+    "store_id",
+    "acquirer_id",
+    "order_reference",
+    "channel",
+    "eci",
+    "three_ds_version",
+    "liability_shift",
+    "sca_exemption",
+    "cvv_result",
+    "avs_result",
+    "response_code",
+    "response_status",
+    "decline_reason",
+    "rrn",
+    "stan",
+    "ip_address",
+    "shopper_country",
+    "risk_score",
+    "fraud_reported_date",
+    "chargeback_date"
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "dataset": "data/ds5_northlight_acquirer_card_transactions.csv",
+  "description": "Northlight Payments (UK acquirer / PSP) - three months of merchant card events (sales, pre-auth + capture, cancellations, refunds) with fees, 3-D Secure results and chargebacks",
+  "file_format": {
+    "sep": ","
+  },
+  "rows": 10081,
+  "unique_records": 10004,
+  "columns": [
+    {
+      "source_column": "pspReference",
+      "canonical_field": "transaction_id",
+      "note": "Unique per event; AUTHORISATION / CAPTURE / CANCELLATION / REFUND rows link via originalReference"
+    },
+    {
+      "source_column": "originalReference",
+      "canonical_field": "original_transaction_id"
+    },
+    {
+      "source_column": "merchantReference",
+      "canonical_field": "order_reference"
+    },
+    {
+      "source_column": "merchantAccountCode",
+      "canonical_field": "merchant_id"
+    },
+    {
+      "source_column": "merchantName",
+      "canonical_field": "merchant_name"
+    },
+    {
+      "source_column": "storeId",
+      "canonical_field": "store_id"
+    },
+    {
+      "source_column": "terminalId",
+      "canonical_field": "terminal_id"
+    },
+    {
+      "source_column": "mcc",
+      "canonical_field": "mcc"
+    },
+    {
+      "source_column": "merchantCity",
+      "canonical_field": "merchant_city"
+    },
+    {
+      "source_column": "merchantCountry",
+      "canonical_field": "merchant_country"
+    },
+    {
+      "source_column": "eventType",
+      "canonical_field": "transaction_type"
+    },
+    {
+      "source_column": "creationDate",
+      "canonical_field": "transaction_timestamp",
+      "note": "UTC ISO 8601"
+    },
+    {
+      "source_column": "settlementDate",
+      "canonical_field": "posting_date"
+    },
+    {
+      "source_column": "paymentMethod",
+      "canonical_field": "card_scheme"
+    },
+    {
+      "source_column": "fundingSource",
+      "canonical_field": "card_type"
+    },
+    {
+      "source_column": "cardCategory",
+      "canonical_field": "card_product"
+    },
+    {
+      "source_column": "cardBin",
+      "canonical_field": "card_bin",
+      "note": "6-digit BIN (some 8-digit)"
+    },
+    {
+      "source_column": "cardSummary",
+      "canonical_field": "card_last4",
+      "note": "Last 4 digits of PAN"
+    },
+    {
+      "source_column": "expiryDate",
+      "canonical_field": "card_expiry"
+    },
+    {
+      "source_column": "issuerCountry",
+      "canonical_field": "issuer_country"
+    },
+    {
+      "source_column": "shopperInteraction",
+      "canonical_field": "channel"
+    },
+    {
+      "source_column": "posEntryMode",
+      "canonical_field": "pos_entry_mode"
+    },
+    {
+      "source_column": "walletType",
+      "canonical_field": "wallet_type"
+    },
+    {
+      "source_column": "recurringModel",
+      "canonical_field": "recurring_indicator"
+    },
+    {
+      "source_column": "threeDSVersion",
+      "canonical_field": "three_ds_version"
+    },
+    {
+      "source_column": "eci",
+      "canonical_field": "eci"
+    },
+    {
+      "source_column": "liabilityShift",
+      "canonical_field": "liability_shift"
+    },
+    {
+      "source_column": "scaExemption",
+      "canonical_field": "sca_exemption"
+    },
+    {
+      "source_column": "cvcResult",
+      "canonical_field": "cvv_result",
+      "note": "PSP code + text"
+    },
+    {
+      "source_column": "avsResult",
+      "canonical_field": "avs_result",
+      "note": "PSP code + text"
+    },
+    {
+      "source_column": "resultCode",
+      "canonical_field": "response_status"
+    },
+    {
+      "source_column": "refusalReason",
+      "canonical_field": "decline_reason"
+    },
+    {
+      "source_column": "authCode",
+      "canonical_field": "auth_code"
+    },
+    {
+      "source_column": "acquirerResponseCode",
+      "canonical_field": "response_code"
+    },
+    {
+      "source_column": "currency",
+      "canonical_field": "currency"
+    },
+    {
+      "source_column": "amount",
+      "canonical_field": "amount",
+      "note": "Major units; refunds negative; includes tip and cashback"
+    },
+    {
+      "source_column": "tipAmount",
+      "canonical_field": "tip_amount"
+    },
+    {
+      "source_column": "cashbackAmount",
+      "canonical_field": "cashback_amount"
+    },
+    {
+      "source_column": "settlementCurrency",
+      "canonical_field": "settlement_currency"
+    },
+    {
+      "source_column": "settlementAmount",
+      "canonical_field": "settlement_amount"
+    },
+    {
+      "source_column": "interchangeFee",
+      "canonical_field": "interchange_fee",
+      "note": "Empty for Amex/JCB/UnionPay (blended in acquirerMarkup) and for non-settled events"
+    },
+    {
+      "source_column": "schemeFee",
+      "canonical_field": "scheme_fee"
+    },
+    {
+      "source_column": "acquirerMarkup",
+      "canonical_field": "acquirer_fee"
+    },
+    {
+      "source_column": "netPayable",
+      "canonical_field": "net_settlement_amount"
+    },
+    {
+      "source_column": "shopperIp",
+      "canonical_field": "ip_address",
+      "note": "Documentation-range IPs only (RFC 5737)"
+    },
+    {
+      "source_column": "shopperCountry",
+      "canonical_field": "shopper_country"
+    },
+    {
+      "source_column": "riskScore",
+      "canonical_field": "risk_score"
+    },
+    {
+      "source_column": "isChargeback",
+      "canonical_field": "chargeback_flag"
+    },
+    {
+      "source_column": "chargebackReasonCode",
+      "canonical_field": "chargeback_reason",
+      "note": "Scheme-specific: Visa 10.x-13.x, Mastercard 48xx, Amex letter codes"
+    },
+    {
+      "source_column": "chargebackDate",
+      "canonical_field": "chargeback_date"
+    },
+    {
+      "source_column": "batchNumber",
+      "canonical_field": null,
+      "note": "Settlement batch - not a payment attribute"
+    },
+    {
+      "source_column": "apiVersion",
+      "canonical_field": null,
+      "note": "Integration metadata - not a payment attribute"
+    },
+    {
+      "source_column": "deviceType",
+      "canonical_field": null,
+      "note": "Shopper device - no canonical field"
+    }
+  ],
+  "canonical_fields_not_present": [
+    "message_type",
+    "transaction_local_datetime",
+    "billing_amount",
+    "billing_currency",
+    "fx_rate",
+    "cardholder_fee",
+    "card_pan_masked",
+    "cardholder_name",
+    "customer_id",
+    "account_id",
+    "merchant_name_location",
+    "merchant_state",
+    "merchant_postcode",
+    "merchant_category",
+    "acquirer_id",
+    "card_present",
+    "rrn",
+    "stan",
+    "arn",
+    "fraud_flag",
+    "fraud_reported_date",
+    "available_balance"
+  ]
+}
